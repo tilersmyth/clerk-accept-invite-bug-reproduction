@@ -1,36 +1,26 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Clerk accept invite reproduction
 
-## Getting Started
+### The issue
+When a user with an active session accepts an org invite `signIn.create` throws a "You're already signed in." error. Per the documentation and my communication with Clerk support this should not happen; the user should be added to the org. 
 
-First, run the development server:
+### Required setup
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+#### Clerk
+Create a Clerk account, enable organizations with memberships required (the default setting).
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+#### Repo
+1. `cp example.env .env`
+2. Update the `.env` file with Clerk credentials from the newly created account. 
+3. `npm install`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Steps to reproduce
+1. Spin up environment: `npm run dev`
+2. Open browser, navigate to `http://localhost:3000/`
+3. Create a user ("user A") account and an organization
+4. Open a new browser window in Incognito mode, navigate to `http://localhost:3000/`
+5. In the Icognito browser, create a user ("user B") account and an organization
+*At this point you have 2 broswer windows open with 2 different user sessions*
+6. From the window where "user A" is signed in, invite "user B" by email
+7. Go the email inbox for "user B", in the Clerk invite email click "Accept Invitation"
+8. Open the browser console and you'll see the "You're already signed in." error
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
