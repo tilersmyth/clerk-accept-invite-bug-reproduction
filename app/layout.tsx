@@ -8,6 +8,7 @@ import {
   SignUpButton,
   SignedIn,
   UserButton,
+  OrganizationSwitcher,
 } from "@clerk/nextjs";
 
 const geistSans = Geist({
@@ -46,6 +47,26 @@ export default function RootLayout({
               </SignUpButton>
             </SignedOut>
             <SignedIn>
+              <OrganizationSwitcher 
+                appearance={{
+                  baseTheme: undefined,
+                  variables: {
+                    colorPrimary: "#6c47ff",
+                    colorBackground: "#ffffff",
+                    colorText: "#000000",
+                  },
+                  elements: {
+                    rootBox: "bg-white rounded-md",
+                    organizationSwitcherTrigger: "bg-white text-black border border-gray-300 hover:bg-gray-50 px-3 py-2",
+                    organizationSwitcherTriggerIcon: "text-black",
+                    organizationPreview: "text-black",
+                    organizationPreviewTextContainer: "text-black",
+                    organizationPreviewMainIdentifier: "text-black",
+                    organizationPreviewSecondaryIdentifier: "text-gray-600",
+                    avatarBox: "border border-gray-300",
+                  }
+                }}
+              />
               <UserButton />
             </SignedIn>
           </header>
